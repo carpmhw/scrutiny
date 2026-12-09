@@ -5,6 +5,7 @@ import { takeUntil } from 'rxjs/operators';
 import { TreoMediaWatcherService } from '@treo/services/media-watcher';
 import { TreoNavigationService } from '@treo/components/navigation';
 import {versionInfo} from 'environments/versions';
+import {LanguageService} from 'app/shared/localization/language.service';
 
 @Component({
     selector     : 'material-layout',
@@ -27,19 +28,13 @@ export class MaterialLayoutComponent implements OnInit, OnDestroy
     // Private
     private _unsubscribeAll: Subject<void>;
 
-    /**
-     * Constructor
-     *
-     * @param {ActivatedRoute} _activatedRoute
-     * @param {TreoMediaWatcherService} _treoMediaWatcherService
-     * @param {TreoNavigationService} _treoNavigationService
-     * @param {Router} _router
-     */
+    // 由共用頁首提供語言入口，讓切換不依賴個別頁面的設定。
     constructor(
         private _activatedRoute: ActivatedRoute,
         private _treoMediaWatcherService: TreoMediaWatcherService,
         private _treoNavigationService: TreoNavigationService,
-        private _router: Router
+        private _router: Router,
+        public readonly language: LanguageService
     )
     {
         // Set the private defaults

@@ -1,5 +1,5 @@
 import {ComponentFixture, TestBed, waitForAsync} from '@angular/core/testing';
-import {FormsModule} from '@angular/forms';
+import {SharedModule} from 'app/shared/shared.module';
 import {HttpClientTestingModule, HttpTestingController} from '@angular/common/http/testing';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 import {NO_ERRORS_SCHEMA} from '@angular/core';
@@ -14,7 +14,7 @@ describe('DetailSettingsComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ DetailSettingsComponent ],
-      imports: [ FormsModule, HttpClientTestingModule ],
+      imports: [ SharedModule, HttpClientTestingModule ],
       providers: [
         { provide: MAT_DIALOG_DATA, useValue: { scrutiny_uuid: 'abc', friendly_name: 'Backup Disk' } },
         { provide: MatDialogRef, useValue: { close: () => {} } }

@@ -4,44 +4,45 @@
 
         <div class="flex items-center justify-between w-full my-4 px-4 xs:pr-0">
             <div class="mr-6">
-                <h2 class="m-0">Drive Details - {{device | deviceTitle:config.dashboard_display}} </h2>
-                <div class="text-secondary tracking-tight">Dive into S.M.A.R.T data</div>
+                <h2 class="m-0">{{ 'detail.title' | uiText:language.current:{title: (device | deviceTitle:config.dashboard_display)} }}</h2>
+                <div class="text-secondary tracking-tight">{{ 'detail.subtitle' | uiText:language.current }}</div>
             </div>
             <!-- Action buttons -->
             <div class="flex items-center">
                 <button class="xs:hidden"
-                        matTooltip="not yet implemented"
+                        [matTooltip]="'common.notImplemented' | uiText:language.current"
                         mat-stroked-button>
                     <mat-icon class="icon-size-20"
                               [svgIcon]="'save'"></mat-icon>
-                    <span class="ml-2">Export</span>
+                    <span class="ml-2">{{ 'common.export' | uiText:language.current }}</span>
                 </button>
                 <button class="ml-2 xs:hidden"
                         (click)="openDialog()"
                         mat-stroked-button>
                     <mat-icon class="icon-size-20 rotate-90 mirror"
                               [svgIcon]="'tune'"></mat-icon>
-                    <span class="ml-2">Settings</span>
+                    <span class="ml-2">{{ 'common.settings' | uiText:language.current }}</span>
                 </button>
 
                 <!-- Actions menu (visible on xs) -->
                 <div class="hidden xs:flex">
                     <button [matMenuTriggerFor]="actionsMenu"
+                            [attr.aria-label]="'common.actions' | uiText:language.current"
                             mat-icon-button>
                         <mat-icon [svgIcon]="'more_vert'"></mat-icon>
                     </button>
                     <mat-menu #actionsMenu="matMenu">
                         <button mat-menu-item
-                                matTooltip="not yet implemented">
+                                [matTooltip]="'common.notImplemented' | uiText:language.current">
                             <mat-icon class="icon-size-20"
                                       [svgIcon]="'save'"></mat-icon>
-                            <span class="ml-2">Export</span>
+                            <span class="ml-2">{{ 'common.export' | uiText:language.current }}</span>
                         </button>
                         <button mat-menu-item
                                 (click)="openDialog()">
                             <mat-icon class="icon-size-20 rotate-90 mirror"
                                       [svgIcon]="'tune'"></mat-icon>
-                            <span class="ml-2">Settings</span>
+                            <span class="ml-2">{{ 'common.settings' | uiText:language.current }}</span>
                         </button>
                     </mat-menu>
                 </div>
@@ -62,41 +63,41 @@
                                       [ngClass]="{'bg-red': deviceStatusFailureBits(device.device_status) != 0,
                                   'bg-green': deviceStatusFailureBits(device.device_status) == 0}"></span>
                                 <span
-                                    class="pr-2px leading-relaxed whitespace-no-wrap">{{device | deviceStatus:!!smart_results:config.metrics.status_threshold:true}}</span>
+                                    class="pr-2px leading-relaxed whitespace-no-wrap">{{ ('status.' + (device | deviceStatus:!!smart_results:config.metrics.status_threshold:true)) | uiText:language.current }}</span>
                             </span>
                         </div>
-                        <div class="text-secondary text-md">Status</div>
+                        <div class="text-secondary text-md">{{ 'common.status' | uiText:language.current }}</div>
                     </div>
 
                     <div *ngIf="device?.host_id" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.host_id}}</div>
-                        <div class="text-secondary text-md">Host ID</div>
+                        <div class="text-secondary text-md">{{ 'detail.hostId' | uiText:language.current }}</div>
                     </div>
 
                     <div *ngIf="device?.device_uuid" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.device_uuid}}</div>
-                        <div class="text-secondary text-md">Device UUID</div>
+                        <div class="text-secondary text-md">{{ 'detail.deviceUuid' | uiText:language.current }}</div>
                     </div>
                     <div *ngIf="device?.device_label" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.device_label}}</div>
-                        <div class="text-secondary text-md">Device Label</div>
+                        <div class="text-secondary text-md">{{ 'detail.deviceLabel' | uiText:language.current }}</div>
                     </div>
 
                     <div *ngIf="device?.device_type && device?.device_type != 'ata' && device?.device_type != 'scsi'" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.device_type | uppercase}}</div>
-                        <div class="text-secondary text-md">Device Type</div>
+                        <div class="text-secondary text-md">{{ 'detail.deviceType' | uiText:language.current }}</div>
                     </div>
                     <div *ngIf="device?.manufacturer" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.manufacturer}}</div>
-                        <div class="text-secondary text-md">Model Family</div>
+                        <div class="text-secondary text-md">{{ 'detail.modelFamily' | uiText:language.current }}</div>
                     </div>
                     <div class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.model_name}}</div>
-                        <div class="text-secondary text-md">Device Model</div>
+                        <div class="text-secondary text-md">{{ 'detail.model' | uiText:language.current }}</div>
                     </div>
                     <div class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.serial_number}}</div>
-                        <div class="text-secondary text-md">Serial Number</div>
+                        <div class="text-secondary text-md">{{ 'detail.serial' | uiText:language.current }}</div>
                     </div>
                     <div class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.scrutiny_uuid}}</div>
@@ -104,43 +105,43 @@
                     </div>
                     <div class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.wwn}}</div>
-                        <div class="text-secondary text-md">LU WWN Device Id</div>
+                        <div class="text-secondary text-md">{{ 'detail.wwn' | uiText:language.current }}</div>
                     </div>
                     <div class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.firmware}}</div>
-                        <div class="text-secondary text-md">Firmware Version</div>
+                        <div class="text-secondary text-md">{{ 'detail.firmware' | uiText:language.current }}</div>
                     </div>
                     <div class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.capacity | fileSize:config.file_size_si_units}}</div>
-                        <div class="text-secondary text-md">Capacity</div>
+                        <div class="text-secondary text-md">{{ 'common.capacity' | uiText:language.current }}</div>
                     </div>
                     <div *ngIf="device?.rotational_speed" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.rotational_speed}} RPM</div>
-                        <div class="text-secondary text-md">Rotation Rate</div>
+                        <div class="text-secondary text-md">{{ 'detail.rotation' | uiText:language.current }}</div>
                     </div>
                     <div *ngIf="device?.device_protocol" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{device?.device_protocol}}</div>
-                        <div class="text-secondary text-md">Protocol</div>
+                        <div class="text-secondary text-md">{{ 'detail.protocol' | uiText:language.current }}</div>
                     </div>
                     <div class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{smart_results[0]?.power_cycle_count}}</div>
-                        <div class="text-secondary text-md">Power Cycle Count</div>
+                        <div class="text-secondary text-md">{{ 'detail.powerCycles' | uiText:language.current }}</div>
                     </div>
                     <div *ngIf="smart_results[0]?.power_on_hours"  class="my-2 col-span-2 lt-md:col-span-1">
-                        <div matTooltip="{{humanizeDuration(smart_results[0]?.power_on_hours * 60 * 60 * 1000, { conjunction: ' and ', serialComma: false })}}">{{ smart_results[0]?.power_on_hours | deviceHours:config.powered_on_hours_unit:{ round: true, largest: 1, units: ['y', 'd', 'h'] } }}</div>
-                        <div class="text-secondary text-md">Powered On</div>
+                        <div [matTooltip]="smart_results[0]?.power_on_hours | deviceHours:'humanize':{ conjunction: ' and ', serialComma: false }:language.current">{{ smart_results[0]?.power_on_hours | deviceHours:config.powered_on_hours_unit:{ round: true, largest: 1, units: ['y', 'd', 'h'] }:language.current }}</div>
+                        <div class="text-secondary text-md">{{ 'common.poweredOn' | uiText:language.current }}</div>
                     </div>
                     <div *ngIf="smart_results[0]?.total_bytes_read != null" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{ smart_results[0].total_bytes_read | fileSize:config.file_size_si_units }}</div>
-                        <div class="text-secondary text-md">Total Reads</div>
+                        <div class="text-secondary text-md">{{ 'detail.totalReads' | uiText:language.current }}</div>
                     </div>
                     <div *ngIf="smart_results[0]?.total_bytes_written != null" class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{ smart_results[0].total_bytes_written | fileSize:config.file_size_si_units }}</div>
-                        <div class="text-secondary text-md">Total Writes</div>
+                        <div class="text-secondary text-md">{{ 'detail.totalWrites' | uiText:language.current }}</div>
                     </div>
                     <div class="my-2 col-span-2 lt-md:col-span-1">
                         <div>{{smart_results[0]?.temp | temperature:config.temperature_unit:true}}</div>
-                        <div class="text-secondary text-md">Temperature</div>
+                        <div class="text-secondary text-md">{{ 'common.temperature' | uiText:language.current }}</div>
                     </div>
                 </div>
             </treo-card>
@@ -149,8 +150,8 @@
         <div class="flex flex-auto w-3/4 p-4 lt-md:w-full">
             <div class="flex flex-col flex-auto w-full bg-card shadow-md rounded ">
                 <div class="p-6">
-                    <div class="font-bold text-md text-secondary uppercase tracking-wider">S.M.A.R.T {{device?.device_protocol}} Attributes</div>
-                    <div class="text-sm text-hint font-medium">{{this.smartAttributeDataSource.data.length}} visible, {{getHiddenAttributes()}} hidden</div>
+                    <div class="font-bold text-md text-secondary uppercase tracking-wider">{{ 'detail.attributes' | uiText:language.current:{protocol: device?.device_protocol} }}</div>
+                    <div class="text-sm text-hint font-medium">{{ 'detail.attributeCount' | uiText:language.current:{visible: smartAttributeDataSource.data.length, hidden: getHiddenAttributes()} }}</div>
                 </div>
                 <div class="overflow-auto">
                     <table class="w-full bg-transparent"
@@ -166,9 +167,10 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
                                 <span class="whitespace-no-wrap">
-                                    Status
+                                    {{ 'common.status' | uiText:language.current }}
                                 </span>
                             </th>
                             <td mat-cell
@@ -182,7 +184,7 @@
                                           [ngClass]="{'bg-red': getAttributeStatusName(attribute.status) === 'failed',
                                       'bg-green': getAttributeStatusName(attribute.status) === 'passed',
                                       'bg-yellow': getAttributeStatusName(attribute.status) === 'warn'}"></span>
-                                    <span class="pr-2px leading-relaxed whitespace-no-wrap" matTooltip="{{attribute.status_reason}}">{{getAttributeStatusName(attribute.status)}}</span>
+                                    <span class="pr-2px leading-relaxed whitespace-no-wrap" matTooltip="{{attribute.status_reason}}">{{ ('status.' + getAttributeStatusName(attribute.status)) | uiText:language.current }}</span>
                                 </span>
                             </td>
                         </ng-container>
@@ -192,6 +194,7 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
                                 <span class="whitespace-no-wrap">
                                     ID
@@ -210,15 +213,16 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
                                 <span class="whitespace-no-wrap">
-                                    Name
+                                    {{ 'common.name' | uiText:language.current }}
                                 </span>
                             </th>
                             <td mat-cell
                                 *matCellDef="let attribute">
-                                <span class="pr-6 whitespace-no-wrap" matTooltip="click for more details.">
-                                    {{getAttributeName(attribute)}} <mat-icon *ngIf="getAttributeDescription(attribute)" class="icon-size-10" [svgIcon]="'info'"></mat-icon>
+                                <span class="pr-6 whitespace-no-wrap" [matTooltip]="'detail.more' | uiText:language.current">
+                                    {{ metadata[attribute.attribute_id] ? getAttributeName(attribute) : ('detail.unknownAttribute' | uiText:language.current) }} <mat-icon *ngIf="getAttributeDescription(attribute)" class="icon-size-10" [svgIcon]="'info'"></mat-icon>
                                 </span>
                             </td>
                         </ng-container>
@@ -228,14 +232,15 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
                                 <span class="whitespace-no-wrap">
-                                    Value
+                                    {{ 'detail.value' | uiText:language.current }}
                                 </span>
                             </th>
                             <td mat-cell
                                 *matCellDef="let attribute">
-                                <span class="pr-6 whitespace-no-wrap" matTooltip="{{getAttributeValueType(attribute)}}">
+                                <span class="pr-6 whitespace-no-wrap" [matTooltip]="('detail.valueType.' + getAttributeValueType(attribute)) | uiText:language.current">
                                     {{getAttributeValue(attribute)}}
                                 </span>
                             </td>
@@ -246,9 +251,10 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
                                 <span class="whitespace-no-wrap">
-                                    Worst
+                                    {{ 'detail.worst' | uiText:language.current }}
                                 </span>
                             </th>
                             <td mat-cell
@@ -264,9 +270,10 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
                                 <span class="whitespace-no-wrap">
-                                    Threshold
+                                    {{ 'detail.threshold' | uiText:language.current }}
                                 </span>
                             </th>
                             <td mat-cell
@@ -282,9 +289,10 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
                                 <span class="whitespace-no-wrap">
-                                    Ideal
+                                    {{ 'detail.ideal' | uiText:language.current }}
                                 </span>
                             </th>
                             <td mat-cell
@@ -300,9 +308,10 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
-                                <span class="whitespace-no-wrap" matTooltip="Failure rate is based on data provided by BackBlaze. The current attribute value is matched against the observed failure categories and an annual failure rate is determined.">
-                                    Failure Rate <mat-icon [svgIcon]="'info'"></mat-icon>
+                                <span class="whitespace-no-wrap" [matTooltip]="'detail.failureHelp' | uiText:language.current">
+                                    {{ 'detail.failure' | uiText:language.current }} <mat-icon [svgIcon]="'info'"></mat-icon>
                                 </span>
                             </th>
                             <td mat-cell
@@ -318,9 +327,10 @@
                             <th class="bg-cool-gray-50 dark:bg-cool-gray-700 border-t"
                                 mat-header-cell
                                 mat-sort-header
+                                [sortActionDescription]="'detail.sort' | uiText:language.current"
                                 *matHeaderCellDef>
                                 <span class="whitespace-no-wrap">
-                                    History
+                                    {{ 'detail.history' | uiText:language.current }}
                                 </span>
                             </th>
                             <td mat-cell
@@ -350,16 +360,16 @@
 
                                     <div class="flex flex-auto w-1/3 min-w-80 py-4">
                                         <div class="flex flex-col flex-auto justify-end text-md pb-3">
-                                            {{getAttributeDescription(attribute)}}
+                                            {{ metadata[attribute.attribute_id] ? getAttributeDescription(attribute) : ('detail.unknownDescription' | uiText:language.current) }}
                                         </div>
                                     </div>
                                     <div class="flex flex-auto w-2/3 min-w-80">
                                         <div class="flex flex-col flex-auto justify-end text-md px-6 pb-3">
                                             <div class="flex items-center justify-between py-3 border-b last:border-b-0 ng-star-inserted">
-                                                <div class="flex items-center w-1/4">Type</div>
-                                                <div class="flex items-center w-1/4">Value</div>
-                                                <div class="flex items-center w-1/4">Worst/Thresh</div>
-                                                <div class="flex items-center w-1/4">Failure %</div>
+                                                <div class="flex items-center w-1/4">{{ 'detail.type' | uiText:language.current }}</div>
+                                                <div class="flex items-center w-1/4">{{ 'detail.value' | uiText:language.current }}</div>
+                                                <div class="flex items-center w-1/4">{{ 'detail.worstThreshold' | uiText:language.current }}</div>
+                                                <div class="flex items-center w-1/4">{{ 'detail.failurePercent' | uiText:language.current }}</div>
                                             </div>
 
                                             <div class="flex items-center justify-between py-3 border-b last:border-b-0 ng-star-inserted">
@@ -368,7 +378,7 @@
                                                          [ngClass]="{'bg-red': getAttributeScrutinyStatusName(attribute.status) === 'failed',
                                                           'bg-green': getAttributeScrutinyStatusName(attribute.status) === 'passed',
                                                           'bg-yellow': getAttributeScrutinyStatusName(attribute.status) === 'warn'}"></div>
-                                                    <div class="truncate">Scrutiny</div>
+                                                    <div class="truncate">{{ 'product' | uiText:language.current }}</div>
                                                 </div>
                                                 <div class="w-1/4 items-center font-medium">{{getAttributeValue(attribute)}}</div>
                                                 <div class="w-1/4 items-center text-secondary">--</div>
@@ -381,7 +391,7 @@
                                                          [ngClass]="{'bg-red': getAttributeSmartStatusName(attribute.status) === 'failed',
                                                           'bg-green': getAttributeSmartStatusName(attribute.status) === 'passed'}"
                                                     ></div>
-                                                    <div class="truncate">Normalized</div>
+                                                    <div class="truncate">{{ 'detail.normalized' | uiText:language.current }}</div>
                                                 </div>
                                                 <div class="w-1/4 items-center font-medium">{{attribute.value}}</div>
                                                 <div class="w-1/4 items-center text-secondary">{{getAttributeWorst(attribute) || '--' }}/{{getAttributeThreshold(attribute)}}</div>
@@ -391,7 +401,7 @@
                                             <div class="flex items-center justify-between py-3 border-b last:border-b-0 ng-star-inserted">
                                                 <div class="flex items-center w-1/4">
                                                     <div class="flex-shrink-0 w-2 h-2 mr-3 rounded-full"></div>
-                                                    <div class="truncate">Raw</div>
+                                                    <div class="truncate">{{ 'detail.raw' | uiText:language.current }}</div>
                                                 </div>
                                                 <div class="w-1/4 items-center font-medium">{{attribute.raw_value}}</div>
                                                 <div class="w-1/4 items-center text-secondary">--</div>
@@ -413,8 +423,8 @@
                                 <button mat-button
                                         (click)="toggleOnlyCritical()"
                                         [color]="'primary'">
-                                    <span *ngIf="onlyCritical">Show all attributes</span>
-                                    <span *ngIf="!onlyCritical">Show critical attributes</span>
+                                    <span *ngIf="onlyCritical">{{ 'detail.showAll' | uiText:language.current }}</span>
+                                    <span *ngIf="!onlyCritical">{{ 'detail.showCritical' | uiText:language.current }}</span>
                                 </button>
                             </td>
                         </ng-container>

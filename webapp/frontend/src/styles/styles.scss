@@ -5,6 +5,11 @@
 //  modifications of third party libraries.
 // -----------------------------------------------------------------------------------------------------
 
+html:not([lang='zh-TW']) .scrutiny-chart-date[lang='zh-TW'],
+html[lang='zh-TW'] .scrutiny-chart-date[lang='en'] {
+    display: none;
+}
+
 .treo-theme-dark {
     .yellow-50 {
         background-color: #242b38 !important;

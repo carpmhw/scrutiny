@@ -39,6 +39,13 @@
 
                 <!-- Spacer -->
                 <div class="spacer"></div>
+                <select class="mr-3 rounded border bg-card px-2 py-1 text-current"
+                        [attr.aria-label]="'language' | uiText:language.current"
+                        [ngModel]="language.current"
+                        (ngModelChange)="language.setLanguage($event)">
+                    <option value="en" lang="en">English</option>
+                    <option value="zh-TW" lang="zh-TW">繁體中文</option>
+                </select>
                 <code>{{appVersion}}</code>
 
                 <!-- Shortcuts -->

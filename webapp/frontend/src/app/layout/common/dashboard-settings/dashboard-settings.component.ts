@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {LanguageService} from 'app/shared/localization/language.service';
 import {
     AppConfig,
     DashboardDisplay,
@@ -39,8 +40,10 @@ export class DashboardSettingsComponent implements OnInit {
     // Private
     private _unsubscribeAll: Subject<void>;
 
+    // 介面語言獨立於要儲存的儀表板設定。
     constructor(
         private _configService: ScrutinyConfigService,
+        public readonly language: LanguageService,
     ) {
         // Set the private defaults
         this._unsubscribeAll = new Subject();

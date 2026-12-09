@@ -1,4 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {LanguageService} from 'app/shared/localization/language.service';
 import * as moment from 'moment';
 import {takeUntil} from 'rxjs/operators';
 import {AppConfig} from 'app/core/config/app.config';
@@ -19,10 +20,12 @@ import {DashboardDeviceArchiveDialogService} from '../dashboard-device-archive-d
 })
 export class DashboardDeviceComponent implements OnInit {
 
+    // 以目前語系顯示卡片文字，保留裝置狀態及設定的原始值。
     constructor(
         private _configService: ScrutinyConfigService,
         private _archiveService: DashboardDeviceArchiveDialogService,
         public dialog: MatDialog,
+        public readonly language: LanguageService,
     ) {
         // Set the private defaults
         this._unsubscribeAll = new Subject();

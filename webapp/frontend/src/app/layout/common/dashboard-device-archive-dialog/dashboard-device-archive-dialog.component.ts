@@ -1,4 +1,5 @@
 import {Component, Inject, OnInit} from '@angular/core';
+import {LanguageService} from 'app/shared/localization/language.service';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 import {DashboardDeviceArchiveDialogService} from 'app/layout/common/dashboard-device-archive-dialog/dashboard-device-archive-dialog.service';
 
@@ -9,10 +10,12 @@ import {DashboardDeviceArchiveDialogService} from 'app/layout/common/dashboard-d
 })
 export class DashboardDeviceArchiveDialogComponent implements OnInit {
 
+    // 先翻譯確認文案，再插入原始裝置名稱。
     constructor(
         public dialogRef: MatDialogRef<DashboardDeviceArchiveDialogComponent>,
         @Inject(MAT_DIALOG_DATA) public data: {scrutiny_uuid: string, title: string},
         private _archiveService: DashboardDeviceArchiveDialogService,
+        public readonly language: LanguageService,
     ) {
     }
 

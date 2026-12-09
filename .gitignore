@@ -68,3 +68,11 @@ coverage.txt
 /influxdb
 .angular
 web.log
+
+
+# OpenCode agent workspace (local tooling, do not commit)
+.opencode/
+.superpowers/
+openspec
+docs/superpowers
+.agents

@@ -7,6 +7,8 @@ import { TemperaturePipe } from './temperature.pipe';
 import { DeviceTitlePipe } from './device-title.pipe';
 import { DeviceStatusPipe } from './device-status.pipe';
 import { DeviceHoursPipe } from './device-hours.pipe';
+import { TranslatePipe } from './localization/translate.pipe';
+import { UiDatePipe } from './localization/ui-date.pipe';
 
 @NgModule({
     declarations: [
@@ -15,7 +17,9 @@ import { DeviceHoursPipe } from './device-hours.pipe';
         TemperaturePipe,
         DeviceTitlePipe,
         DeviceStatusPipe,
-        DeviceHoursPipe
+        DeviceHoursPipe,
+        TranslatePipe,
+        UiDatePipe
     ],
     imports: [
         CommonModule,
@@ -31,7 +35,9 @@ import { DeviceHoursPipe } from './device-hours.pipe';
         DeviceTitlePipe,
         DeviceStatusPipe,
         TemperaturePipe,
-        DeviceHoursPipe
+        DeviceHoursPipe,
+        TranslatePipe,
+        UiDatePipe
     ]
 })
 export class SharedModule

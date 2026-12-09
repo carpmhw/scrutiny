@@ -1,5 +1,4 @@
-import humanizeDuration from 'humanize-duration';
-import {AfterViewInit, Component, Inject, LOCALE_ID, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {ApexOptions} from 'ng-apexcharts';
 import {AppConfig} from 'app/core/config/app.config';
 import {DetailService} from './detail.service';
@@ -10,13 +9,14 @@ import {MatTableDataSource} from '@angular/material/table';
 import {Subject} from 'rxjs';
 import {ScrutinyConfigService} from 'app/core/config/scrutiny-config.service';
 import {animate, state, style, transition, trigger} from '@angular/animations';
-import {formatDate} from '@angular/common';
 import {takeUntil} from 'rxjs/operators';
 import {DeviceModel} from 'app/core/models/device-model';
 import {SmartModel} from 'app/core/models/measurements/smart-model';
 import {SmartAttributeModel} from 'app/core/models/measurements/smart-attribute-model';
 import {AttributeMetadataModel} from 'app/core/models/thresholds/attribute-metadata-model';
 import {DeviceStatusPipe, deviceStatusFailureBits} from 'app/shared/device-status.pipe';
+import {LanguageService} from 'app/shared/localization/language.service';
+import {formatChartTooltipDate} from 'app/shared/localization/ui-date.pipe';
 
 // from Constants.go - these must match
 const AttributeStatusPassed = 0
@@ -41,19 +41,12 @@ const AttributeStatusPassedOverride = 8
 
 export class DetailComponent implements OnInit, AfterViewInit, OnDestroy {
 
-    /**
-     * Constructor
-     *
-     * @param {DetailService} _detailService
-     * @param {MatDialog} dialog
-     * @param {ScrutinyConfigService} _configService
-     * @param {string} locale
-     */
+    // 以目前語系更新詳情的顯示值，保留已載入的硬碟資料。
     constructor(
         private _detailService: DetailService,
         public dialog: MatDialog,
         private _configService: ScrutinyConfigService,
-        @Inject(LOCALE_ID) public locale: string
+        public readonly language: LanguageService
     ) {
         // Set the private defaults
         this._unsubscribeAll = new Subject();
@@ -88,8 +81,6 @@ export class DetailComponent implements OnInit, AfterViewInit, OnDestroy {
     // Private
     private _unsubscribeAll: Subject<void>;
     private systemPrefersDark: boolean;
-
-    readonly humanizeDuration = humanizeDuration;
 
     deviceStatusForModelWithThreshold = DeviceStatusPipe.deviceStatusForModelWithThreshold
     deviceStatusFailureBits = deviceStatusFailureBits
@@ -372,7 +363,7 @@ export class DetailComponent implements OnInit, AfterViewInit, OnDestroy {
                     // attrHistory.push(this.getAttributeValue(smart_result.attrs[attrId]))
 
                     const chartDatapoint = {
-                        x: formatDate(smartResult.date, 'MMMM dd, yyyy - HH:mm', this.locale),
+                        x: smartResult.date,
                         y: this.getAttributeValue(smartResult.attrs[attrId])
                     }
                     const attributeStatusName = this.getAttributeStatusName(smartResult.attrs[attrId].status)
@@ -408,7 +399,7 @@ export class DetailComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     /**
-     * Prepare the chart data from the data
+     * 保留圖表的原始日期與已載入資料，直到提示顯示時才依目前語系格式化。
      *
      * @private
      */
@@ -437,7 +428,8 @@ export class DetailComponent implements OnInit, AfterViewInit, OnDestroy {
                     enabled: false
                 },
                 x: {
-                    show: true
+                    show: true,
+                    formatter: (value) => formatChartTooltipDate(value)
                 },
                 y: {
                     title: {

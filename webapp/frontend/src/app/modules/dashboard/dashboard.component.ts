@@ -13,6 +13,8 @@ import {ApexOptions, ChartComponent} from 'ng-apexcharts';
 import {DashboardService} from 'app/modules/dashboard/dashboard.service';
 import {MatDialog} from '@angular/material/dialog';
 import {DashboardSettingsComponent} from 'app/layout/common/dashboard-settings/dashboard-settings.component';
+import {LanguageService} from 'app/shared/localization/language.service';
+import {formatChartTooltipDate} from 'app/shared/localization/ui-date.pipe';
 import {AppConfig, normalizeTemperatureDuration} from 'app/core/config/app.config';
 import {ScrutinyConfigService} from 'app/core/config/scrutiny-config.service';
 import {Router} from '@angular/router';
@@ -40,19 +42,13 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy
     private _unsubscribeAll: Subject<void>;
     @ViewChild('tempChart', { static: false }) tempChart: ChartComponent;
 
-    /**
-     * Constructor
-     *
-     * @param {DashboardService} _dashboardService
-     * @param {ScrutinyConfigService} _configService
-     * @param {MatDialog} dialog
-     * @param {Router} router
-     */
+    // 語系由頁面訂閱，讓 OnPush 儀表板切換文字時保留現有資料與篩選。
     constructor(
         private _dashboardService: DashboardService,
         private _configService: ScrutinyConfigService,
         public dialog: MatDialog,
         private router: Router,
+        public readonly language: LanguageService,
     )
     {
         // Set the private defaults
@@ -182,7 +178,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy
         return deviceTemperatureSeries
     }
     /**
-     * Prepare the chart data from the data
+     * 溫度提示依目前語系格式化；切換語言不需重新取得圖表資料。
      *
      * @private
      */
@@ -222,7 +218,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy
                 shared: true,
                 intersect: false,
                 x    : {
-                    format: 'MMM dd, yyyy HH:mm:ss'
+                    formatter: (value) => formatChartTooltipDate(value, true)
                 },
                 y    : {
 

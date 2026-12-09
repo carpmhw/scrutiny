@@ -1,134 +1,134 @@
-<h2 mat-dialog-title>Scrutiny Settings</h2>
+<h2 mat-dialog-title>{{ 'settings.title' | uiText:language.current }}</h2>
 <mat-dialog-content class="mat-typography">
 
     <div class="flex flex-col p-8 pb-0 overflow-hidden">
         <div class="flex flex-col mt-5 gt-md:flex-row">
 
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Dark Mode</mat-label>
+                <mat-label>{{ 'settings.theme' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]="theme">
-                    <mat-option value="system">System</mat-option>
-                    <mat-option value="dark">Dark</mat-option>
-                    <mat-option value="light">Light</mat-option>
+                    <mat-option value="system">{{ 'settings.system' | uiText:language.current }}</mat-option>
+                    <mat-option value="dark">{{ 'settings.dark' | uiText:language.current }}</mat-option>
+                    <mat-option value="light">{{ 'settings.light' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
 
         <div class="flex flex-col mt-5 gt-md:flex-row">
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Display Title</mat-label>
+                <mat-label>{{ 'settings.displayTitle' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]="dashboardDisplay">
-                    <mat-option value="name">Name</mat-option>
-                    <mat-option value="serial_id">Serial ID</mat-option>
+                    <mat-option value="name">{{ 'common.name' | uiText:language.current }}</mat-option>
+                    <mat-option value="serial_id">{{ 'settings.serialId' | uiText:language.current }}</mat-option>
                     <mat-option value="uuid">UUID</mat-option>
-                    <mat-option value="label">Label</mat-option>
+                    <mat-option value="label">{{ 'settings.label' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
 
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pl-3">
-                <mat-label>Sort By</mat-label>
+                <mat-label>{{ 'settings.sort' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]="dashboardSort">
-                    <mat-option value="status">Status</mat-option>
-                    <mat-option value="title">Title</mat-option>
-                    <mat-option value="age">Age</mat-option>
+                    <mat-option value="status">{{ 'common.status' | uiText:language.current }}</mat-option>
+                    <mat-option value="title">{{ 'settings.sortTitle' | uiText:language.current }}</mat-option>
+                    <mat-option value="age">{{ 'settings.age' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
 
         <div class="flex flex-col mt-5 gt-md:flex-row">
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Temperature</mat-label>
+                <mat-label>{{ 'common.temperature' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]="temperatureUnit">
-                    <mat-option value="celsius">Celsius</mat-option>
-                    <mat-option value="fahrenheit">Fahrenheit</mat-option>
+                    <mat-option value="celsius">{{ 'settings.celsius' | uiText:language.current }}</mat-option>
+                    <mat-option value="fahrenheit">{{ 'settings.fahrenheit' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
 
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>File Size</mat-label>
+                <mat-label>{{ 'settings.fileSize' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]="fileSizeSIUnits">
-                    <mat-option [value]=true>SI Units (GB)</mat-option>
-                    <mat-option [value]=false>Binary Units (GiB)</mat-option>
+                    <mat-option [value]=true>{{ 'settings.si' | uiText:language.current }}</mat-option>
+                    <mat-option [value]=false>{{ 'settings.binary' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
 
         <div class="flex flex-col mt-5 gt-md:flex-row">
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Powered On Format</mat-label>
+                <mat-label>{{ 'settings.poweredOnFormat' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]="poweredOnHoursUnit">
-                    <mat-option value="humanize">Humanize</mat-option>
-                    <mat-option value="device_hours">Device Hours</mat-option>
+                    <mat-option value="humanize">{{ 'settings.humanize' | uiText:language.current }}</mat-option>
+                    <mat-option value="device_hours">{{ 'settings.deviceHours' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
 
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Line stroke</mat-label>
+                <mat-label>{{ 'settings.line' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]="lineStroke">
-                    <mat-option value="smooth">Smooth</mat-option>
-                    <mat-option value="straight">Straight</mat-option>
-                    <mat-option value="stepline">Stepline</mat-option>
+                    <mat-option value="smooth">{{ 'settings.smooth' | uiText:language.current }}</mat-option>
+                    <mat-option value="straight">{{ 'settings.straight' | uiText:language.current }}</mat-option>
+                    <mat-option value="stepline">{{ 'settings.stepline' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
 
         <div class="flex flex-col mt-5 gt-md:flex-row">
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Temperature Chart Duration</mat-label>
+                <mat-label>{{ 'settings.chartDuration' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]="temperatureDuration">
-                    <mat-option value="day">Day</mat-option>
-                    <mat-option value="week">Week</mat-option>
-                    <mat-option value="month">Month</mat-option>
-                    <mat-option value="year">Year</mat-option>
-                    <mat-option value="forever">Forever</mat-option>
+                    <mat-option value="day">{{ 'duration.day' | uiText:language.current | titlecase }}</mat-option>
+                    <mat-option value="week">{{ 'duration.week' | uiText:language.current | titlecase }}</mat-option>
+                    <mat-option value="month">{{ 'duration.month' | uiText:language.current | titlecase }}</mat-option>
+                    <mat-option value="year">{{ 'duration.year' | uiText:language.current | titlecase }}</mat-option>
+                    <mat-option value="forever">{{ 'duration.forever' | uiText:language.current | titlecase }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
 
         <div class="flex flex-col mt-5 gt-md:flex-row">
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Device Status - Thresholds</mat-label>
+                <mat-label>{{ 'settings.thresholds' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]=statusThreshold>
                     <mat-option [value]=1>Smart</mat-option>
                     <mat-option [value]=2>Scrutiny</mat-option>
-                    <mat-option [value]=3>Both</mat-option>
+                    <mat-option [value]=3>{{ 'settings.both' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
 
         <div class="flex flex-col mt-5 gt-md:flex-row">
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Notify - Filter Attributes</mat-label>
+                <mat-label>{{ 'settings.notifyFilter' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]=statusFilterAttributes>
-                    <mat-option [value]=0>All</mat-option>
-                    <mat-option [value]=1>Critical</mat-option>
+                    <mat-option [value]=0>{{ 'settings.all' | uiText:language.current }}</mat-option>
+                    <mat-option [value]=1>{{ 'settings.critical' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
 
         <div class="flex flex-col mt-5 gt-md:flex-row">
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3">
-                <mat-label>Repeat Notifications</mat-label>
+                <mat-label>{{ 'settings.repeat' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]=repeatNotifications>
-                    <mat-option [value]=true>Always</mat-option>
-                    <mat-option [value]=false>Only when the value has changed</mat-option>
+                    <mat-option [value]=true>{{ 'settings.always' | uiText:language.current }}</mat-option>
+                    <mat-option [value]=false>{{ 'settings.whenChanged' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
 
         <div class="mt-6 mb-2">
-            <h3 class="text-lg font-medium">Quirks</h3>
+            <h3 class="text-lg font-medium">{{ 'settings.quirks' | uiText:language.current }}</h3>
             <div class="w-full border-b mt-1"></div>
         </div>
 
         <div class="flex flex-col mt-5 gt-md:flex-row">
             <mat-form-field class="flex-auto gt-xs:pr-3 gt-md:pr-3"
-                matTooltip="Discard historical temperature data retrieved from the SMART Command Transport (SCT) Data Table, which may be inaccurate for some drives. The current temperature is always stored."
+                [matTooltip]="'settings.sctHelp' | uiText:language.current"
                 matTooltipPosition="right">
-                <mat-label>Discard SCT Temperature History</mat-label>
+                <mat-label>{{ 'settings.discardSct' | uiText:language.current }}</mat-label>
                 <mat-select [(ngModel)]=discardSCTTempHistory>
-                    <mat-option [value]=true>Enabled</mat-option>
-                    <mat-option [value]=false>Disabled</mat-option>
+                    <mat-option [value]=true>{{ 'settings.enabled' | uiText:language.current }}</mat-option>
+                    <mat-option [value]=false>{{ 'settings.disabled' | uiText:language.current }}</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
@@ -136,6 +136,6 @@
 
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-    <button mat-button mat-dialog-close>Cancel</button>
-    <button mat-button mat-dialog-close (click)="saveSettings()" cdkFocusInitial>Save</button>
+    <button mat-button mat-dialog-close>{{ 'common.cancel' | uiText:language.current }}</button>
+    <button mat-button mat-dialog-close (click)="saveSettings()" cdkFocusInitial>{{ 'common.save' | uiText:language.current }}</button>
 </mat-dialog-actions>
