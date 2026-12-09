@@ -17,6 +17,7 @@ import {AttributeMetadataModel} from 'app/core/models/thresholds/attribute-metad
 import {DeviceStatusPipe, deviceStatusFailureBits} from 'app/shared/device-status.pipe';
 import {LanguageService} from 'app/shared/localization/language.service';
 import {formatChartTooltipDate} from 'app/shared/localization/ui-date.pipe';
+import {localizeSmartDescription} from 'app/shared/localization/smart-description';
 
 // from Constants.go - these must match
 const AttributeStatusPassed = 0
@@ -227,12 +228,14 @@ export class DetailComponent implements OnInit, AfterViewInit, OnDestroy {
         }
     }
 
+    // 只在顯示層翻譯屬性說明，保留後端的屬性定義與原始診斷資料。
     getAttributeDescription(attributeData: SmartAttributeModel): string {
         const attributeMetadata = this.metadata[attributeData.attribute_id]
         if (!attributeMetadata) {
             return 'Unknown'
         } else {
-            return attributeMetadata.description
+            return localizeSmartDescription(this.device.device_protocol, attributeData.attribute_id,
+                attributeMetadata.description, this.language.current);
         }
     }
 
