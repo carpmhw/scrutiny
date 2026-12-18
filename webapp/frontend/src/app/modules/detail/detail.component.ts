@@ -41,6 +41,7 @@ const AttributeStatusPassedOverride = 8
 })
 
 export class DetailComponent implements OnInit, AfterViewInit, OnDestroy {
+    readonly AttributeStatusPassedOverride = AttributeStatusPassedOverride;
 
     // 以目前語系更新詳情的顯示值，保留已載入的硬碟資料。
     constructor(

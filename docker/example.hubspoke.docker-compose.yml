@@ -15,7 +15,8 @@ services:
 
   web:
     restart: unless-stopped
-    image: 'ghcr.io/analogj/scrutiny:nightly-web'
+    # best practice: pin to a specific release instead of latest
+    image: 'ghcr.io/analogj/scrutiny:latest-web'
     ports:
       - '8080:8080'
     volumes:
@@ -34,7 +35,8 @@ services:
 
   collector:
     restart: unless-stopped
-    image: 'ghcr.io/analogj/scrutiny:nightly-collector'
+    # best practice: pin to a specific release instead of latest
+    image: 'ghcr.io/analogj/scrutiny:latest-collector'
     cap_add:
       - SYS_RAWIO
     volumes:

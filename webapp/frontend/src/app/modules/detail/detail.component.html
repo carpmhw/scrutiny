@@ -186,7 +186,7 @@
                                       'bg-yellow': getAttributeStatusName(attribute.status) === 'warn'}"></span>
                                     <span class="pr-2px leading-relaxed whitespace-no-wrap"
                                           [matTooltip]="attribute.status_reason | smartStatusTooltip:language.current"
-                                          matTooltipClass="scrutiny-smart-status-tooltip">{{ ('status.' + getAttributeStatusName(attribute.status)) | uiText:language.current }}</span>
+                                          matTooltipClass="scrutiny-smart-status-tooltip">{{ ('status.' + getAttributeStatusName(attribute.status)) | uiText:language.current }}{{attribute.status === AttributeStatusPassedOverride ? '*' : ''}}</span>
                                 </span>
                             </td>
                         </ng-container>
